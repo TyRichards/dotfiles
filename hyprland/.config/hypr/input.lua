@@ -59,7 +59,7 @@
 -- Settings ported from dotfiles_2025 hyprland/.config/hypr/input.conf.
 hl.config({
   input = {
-    kb_options = "compose:ralt,altwin:swap_alt_win",
+    kb_options = "omarchy:shift_caps_compose,altwin:swap_alt_win",
     repeat_rate = 40,
     repeat_delay = 600,
     sensitivity = 0.25,
