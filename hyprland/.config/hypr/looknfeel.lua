@@ -55,7 +55,7 @@
 -- translucency from their own background opacity instead.
 hl.config({
   decoration = {
-    rounding = 10,
+    -- rounding = 10,
     active_opacity = 1.0,
     inactive_opacity = 1.0,
 
