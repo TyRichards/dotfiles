@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Grok Bot (Xammis)
+Comment=Grok Bot desktop agent (Xammis account)
+Exec=/home/trr/.local/bin/grok-bot-xammis %U
+Terminal=false
+Type=Application
+Icon=grok-bot
+StartupWMClass=grok-bot-xammis
+Categories=Development;

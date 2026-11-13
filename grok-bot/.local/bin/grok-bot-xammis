@@ -1,0 +1,22 @@
+#!/bin/bash
+# Run a second, fully independent Grok Bot instance for the Xammis account.
+# Grok Bot keeps its login in ~/.grok, ~/.grokbot and ~/.config/Grok Bot and
+# allows one instance per data dir, so this copy gets its own HOME and XDG dirs.
+set -euo pipefail
+
+real_home=$HOME
+root=$real_home/.local/share/grok-bot-xammis/home
+mkdir -p "$root/.config" "$root/.local/share" "$root/.cache" "$root/.local/state"
+
+# Share essentials from the real home so git/ssh and projects keep working.
+for item in .ssh .config/git Work dotfiles; do
+  [[ -e $real_home/$item && ! -e $root/$item ]] && ln -s "$real_home/$item" "$root/$item"
+done
+
+export HOME=$root
+export XDG_CONFIG_HOME=$root/.config
+export XDG_DATA_HOME=$root/.local/share
+export XDG_CACHE_HOME=$root/.cache
+export XDG_STATE_HOME=$root/.local/state
+
+exec grok-bot --class=grok-bot-xammis --user-data-dir="$root/.config/Grok Bot" "$@"
