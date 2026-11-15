@@ -128,6 +128,7 @@ o.bind("SUPER + F11", "CRUA HDMI 1", "~/.local/bin/omarchy-crua-input hdmi1")
 o.bind("SUPER + F12", "CRUA DP 1", "~/.local/bin/omarchy-crua-input dp1")
 o.bind("code:127", "Start Dictation (LG Keyboard)", "voxtype record toggle")
 o.bind("XF86AudioMedia", "Start Dictation", "voxtype record toggle")
+o.bind_toggle("SUPER + CTRL + ALT + N", "Toggle nightlight", "nightlight")
 
 -- Replace Omarchy's brightness bindings with an ultra-dark low-end curve.
 -- Logical 10 is the laptop's native 1% hardware minimum. Levels 9 through 1
