@@ -126,8 +126,8 @@ hl.bind("ALT + SHIFT + UP", hl.dsp.window.move({ into_group = "u" }), { descript
 hl.bind("ALT + SHIFT + DOWN", hl.dsp.window.move({ into_group = "d" }), { description = "Move window to group on bottom" })
 o.bind("SUPER + F11", "CRUA HDMI 1", "~/.local/bin/omarchy-crua-input hdmi1")
 o.bind("SUPER + F12", "CRUA DP 1", "~/.local/bin/omarchy-crua-input dp1")
-o.bind("code:127", "Start Dictation (LG Keyboard)", "voxtype record toggle")
-o.bind("XF86AudioMedia", "Start Dictation", "voxtype record toggle")
+o.bind("code:127", "Start Dictation (LG Keyboard)", "~/.local/bin/superwhisper record")
+o.bind("XF86AudioMedia", "Start Dictation", "~/.local/bin/superwhisper record")
 o.bind_toggle("SUPER + CTRL + ALT + N", "Toggle nightlight", "nightlight")
 
 -- Replace Omarchy's brightness bindings with an ultra-dark low-end curve.

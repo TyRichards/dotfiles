@@ -90,4 +90,5 @@ hl.device({
   name = "logitech-pebble-mouse",
   sensitivity = -0.75,
   scroll_factor = 2.0,
+  natural_scroll = true,
 })
