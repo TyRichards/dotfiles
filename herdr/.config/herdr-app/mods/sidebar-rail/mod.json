@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Toggle sidebar rail",
+  "overlay": { "kind": "popup", "width": 1, "height": 1 },
+  "palette": [
+    {
+      "title": "Toggle sidebar rail",
+      "command": "mod.open",
+      "args": { "name": "sidebar-rail" },
+      "words": "fold sidebar rail"
+    }
+  ]
+}

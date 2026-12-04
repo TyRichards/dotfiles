@@ -17,3 +17,8 @@ cliamp/.config/cliamp/history.toml
 cliamp/.config/cliamp/cliamp.log
 cliamp/.config/cliamp/cliamp.sock
 cliamp/.config/cliamp/cliamp.sock.pid
+
+# Generated Herdr app mod helper files
+herdr/.config/herdr-app/mods/*/gpui-kit.d.ts
+herdr/.config/herdr-app/mods/*/herdr.d.ts
+herdr/.config/herdr-app/mods/*/jsconfig.json

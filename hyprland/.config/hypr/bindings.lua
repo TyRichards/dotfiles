@@ -33,6 +33,7 @@
 -- collide with current Quattro defaults are left commented in the section below.
 
 -- Apps, web apps, and TUIs
+o.bind("SUPER + SHIFT + H", "Herdr", { launch = "herdr-app" })
 o.bind("SUPER + SHIFT + CTRL + T", "Activity", { tui = "btop" })
 o.bind("SUPER + SHIFT + CTRL + E", "HEY Tui", "gtk-launch 'HEY Tui'")
 o.bind("SUPER + SHIFT + ALT + D", "Docker", { tui = "lazydocker" })
@@ -78,6 +79,10 @@ o.bind("SUPER + SHIFT + ALT + M", "Jellyfin", { webapp = "http://media.catknife.
 -- Rebind SUPER+SHIFT+SLASH from Quattro's 1Password binding to Bitwarden.
 hl.unbind("SUPER + SHIFT + SLASH")
 o.bind("SUPER + SHIFT + SLASH", "Bitwarden", { launch = "bitwarden-desktop", focus = "Bitwarden" })
+
+-- Disable monitor scaling hotkeys to prevent accidental display scale jumps.
+hl.unbind("SUPER + SLASH")
+hl.unbind("SUPER + ALT + SLASH")
 
 -- Rebind SUPER+SHIFT+M from Quattro's Music binding to Cliamp.
 hl.unbind("SUPER + SHIFT + M")
