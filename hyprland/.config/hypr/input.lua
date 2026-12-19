@@ -67,16 +67,22 @@ hl.config({
     touchpad = {
       natural_scroll = true,
       clickfinger_behavior = true,
-      scroll_factor = 0.25,
+      -- scroll_factor = 0.25, -- (this was slowing it down)
+      -- Use 1.04 globally (= 0.4 * 2.6) so Qt Quick apps (Plain, Folio, etc.)
+      -- and Omarchy layer-shell plugins (newmarchy, Agents, menu) match Brave's speed.
+      scroll_factor = 1.04,
       -- Off while diagnosing the touchpad losing the cursor after unlock (2026-10-05).
       disable_while_typing = false,
     },
   },
 })
 
--- Scroll faster in terminals.
-o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
-o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })
+-- Compensate browsers/Electron and terminals so they keep their original
+-- speeds (0.4x for browsers, 0.6x for terminals, 0.08x for Ghostty).
+o.window("^(brave-.*|chromium|google-chrome|Bitwarden|bot\\.dusk\\.app|md\\.obsidian\\.Obsidian|ai\\.opencode\\.desktop|grok-bot|discord|Spotify|code|cursor)$", { scroll_touchpad = 0.385 })
+o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 0.58 })
+o.window("^(org\\.omarchy\\..*|TUI\\..*)$", { scroll_touchpad = 0.58 })
+o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.08 })
 
 -- Magic Mouse settings.
 hl.device({

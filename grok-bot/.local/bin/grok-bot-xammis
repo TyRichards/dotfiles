@@ -6,6 +6,7 @@ set -euo pipefail
 
 real_home=$HOME
 root=$real_home/.local/share/grok-bot-xammis/home
+shim_dir=$real_home/.local/share/grok-bot-xammis/bin
 mkdir -p "$root/.config" "$root/.local/share" "$root/.cache" "$root/.local/state"
 
 # Share essentials from the real home so git/ssh and projects keep working.
@@ -13,6 +14,9 @@ for item in .ssh .config/git Work dotfiles; do
   [[ -e $real_home/$item && ! -e $root/$item ]] && ln -s "$real_home/$item" "$root/$item"
 done
 
+export GROK_BOT_REAL_HOME=$real_home
+export PATH="$shim_dir:$PATH"
+export BROWSER="$shim_dir/xdg-open"
 export HOME=$root
 export XDG_CONFIG_HOME=$root/.config
 export XDG_DATA_HOME=$root/.local/share
